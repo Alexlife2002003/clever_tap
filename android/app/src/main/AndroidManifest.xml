@@ -1,10 +1,32 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+
     <application
         android:label="test_clever_tap"
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:name=".ApplicationClass">
+
+        <!-- CleverTap Configuration -->
+        <meta-data
+            android:name="CLEVERTAP_ACCOUNT_ID"
+            android:value="${clevertap_account_id}" />
+        <meta-data
+            android:name="CLEVERTAP_TOKEN"
+            android:value="${clevertap_account_token}" />
+        <meta-data
+            android:name="CLEVERTAP_REGION"
+            android:value="${clevertap_region}" />
+        <meta-data
+            android:name="CLEVERTAP_USE_GOOGLE_AD_ID"
+            android:value="1" />
+        <meta-data
+            android:name="CLEVERTAP_NOTIFICATION_CHANNEL_ID"
+            android:value="CleverTap_Channel" />
+
+        <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -14,44 +36,43 @@
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
-            <!-- Specifies an Android theme to apply to this Activity as soon as
-                 the Android process has started. This theme is visible to the user
-                 while the Flutter UI initializes. After that, this theme continues
-                 to determine the Window background behind the Flutter UI. -->
+
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme"
             />
-            <meta-data
-                android:name="CLEVERTAP_ACCOUNT_ID"
-                android:value="Your CleverTap Account ID" />
-            <meta-data
-                android:name="CLEVERTAP_TOKEN"
-                android:value="Your CleverTap Account Token" />
-            <!-- IMPORTANT: To force use Google AD ID to uniquely identify  users, use the following
-            meta tag. GDPR mandates that if you are using this tag, there is prominent disclousure
-            to your end customer in their application. Read more about GDPR here -
-            https://clevertap.com/blog/in-preparation-of-gdpr-compliance/ -->
-            <meta-data
-                android:name="CLEVERTAP_USE_GOOGLE_AD_ID"
-                android:value="1" />
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- Don't delete the meta-data below.
-             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+
+        <!-- CleverTap Services -->
+        <!-- Custom Firebase Messaging Service to handle FCM messages -->
+        <service
+            android:name="com.example.test_clever_tap.MyFcmMessageListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="com.clevertap.android.sdk.pushnotification.CTPushNotificationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Flutter meta-data -->
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
-    <!-- Required to query activities that can process text, see:
-         https://developer.android.com/training/package-visibility and
-         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
 
-         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <!-- Required to query activities that can process text -->
     <queries>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT" />

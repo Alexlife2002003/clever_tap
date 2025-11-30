@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "378979040058",
+    "project_id": "test-clevertap-595f9",
+    "storage_bucket": "test-clevertap-595f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:378979040058:android:f3344698166b7945376e03",
+        "android_client_info": {
+          "package_name": "com.example.test_clever_tap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEkKxrOtrknk54CdVv5zyE1RTUGLDajpo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

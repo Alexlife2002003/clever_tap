@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-
-// Product class representing each product
 class Product {
   final String id;
   final String name;
   final String description;
-  final IconData icon; // Use IconData instead of image URL
+  final IconData icon;
   final double price;
 
   Product({
