@@ -1,51 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:clevertap_plugin/clevertap_plugin.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize Firebase with platform-specific options
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  
-  // Request notification permissions (for iOS)
-  FirebaseMessaging messaging = FirebaseMessaging.instance;
-  await messaging.requestPermission(
-    alert: true,
-    badge: true,
-    sound: true,
-  );
-  
-  // Get FCM token and pass it to CleverTap
-  String? token = await messaging.getToken();
-  if (token != null) {
-    await CleverTapPlugin.setPushToken(token);
-    print('FCM Token retrieved and sent to CleverTap: $token');
-  }
-  
-  // Listen for token refresh
-  messaging.onTokenRefresh.listen((newToken) {
-    CleverTapPlugin.setPushToken(newToken);
-    print('FCM Token refreshed and sent to CleverTap: $newToken');
-  });
-  
-  // Handle background messages (optional, for when app is in background)
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  
+  await Firebase.initializeApp();
  // await CleverTapPlugin.init("TEST-485-59Z-467Z", "us1", "TEST-1c5-5b4");
   runApp(MyApp());
-}
-
-// Top-level function for background message handling
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  print('Handling background message: ${message.messageId}');
 }
 
 class MyApp extends StatelessWidget {

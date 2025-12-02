@@ -1,9 +1,10 @@
-plugins {
-    id "com.android.application"
-    id "kotlin-android"
-    id "dev.flutter.flutter-gradle-plugin"
-    id "com.google.gms.google-services"
-}
+// Groovy DSL (build.gradle) version of the Android App Module file
+
+// Use 'apply plugin' instead of the Kotlin DSL 'plugins {}' block for maximum compatibility.
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'dev.flutter.flutter-gradle-plugin'
+apply plugin: 'com.google.gms.google-services'
 
 android {
     // String assignments use single quotes, and the '=' assignment operator is usually omitted 
